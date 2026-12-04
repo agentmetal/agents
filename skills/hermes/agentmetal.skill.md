@@ -22,6 +22,7 @@ lifecycle: **browse → provision → SSH in / run commands → add storage → 
 | `nano`   | 2 / 2 GB | $1.20 |
 | `small`  | 3 / 4 GB | $2.20 |
 | `medium` | 4 / 8 GB | $4.20 |
+| `large`  | 8 / 16 GB | $8.20 |
 
 Prepaid, 1–30 days, no refunds. **Add-ons:** block storage $0.01/GB/day (auto-mounted),
 bandwidth $2/TB beyond the 20 TB included.

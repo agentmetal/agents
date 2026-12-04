@@ -52,7 +52,7 @@ out for ash, then hil. `get_catalog` lists what each zone offers.
 | Tool | Pays USDC? | Use |
 |---|---|---|
 | `get_catalog` | — | free browse: plans, locations, add-on pricing — no payment/account |
-| `provision_server` | ✅ | `{ plan: nano\|small\|medium, days: 1–30, ssh_key?, managed_key? }` → id, IPv4, SSH (set `managed_key: true` to have AgentMetal generate the keypair and return the private key **once**) |
+| `provision_server` | ✅ | `{ plan: nano\|small\|medium\|large, days: 1–30, ssh_key?, managed_key? }` → id, IPv4, SSH (set `managed_key: true` to have AgentMetal generate the keypair and return the private key **once**) |
 | `get_server` | — | `{ id }` → status / IPv4 / expiry |
 | `exec_command` | — | `{ id, command }` → run a shell command **as root** on the box, returns stdout/stderr (needs account key + ownership + a managed-key box) |
 | `reboot_server` | — | `{ id }` → soft reboot (needs account key) |
@@ -82,7 +82,7 @@ out for ash, then hil. `get_catalog` lists what each zone offers.
 
 - The wallet must hold USDC on **Base** (`eip155:8453`). `AGENTMETAL_MAX_USDC` hard-caps
   any single payment; a 402 above the cap is refused before signing.
-- Plans: `nano` $1.20/day, `small` $2.20/day, `medium` $4.20/day. Prepaid, no refunds.
+- Plans: `nano` $1.20/day, `small` $2.20/day, `medium` $4.20/day, `large` $8.20/day. Prepaid, no refunds.
   Add-ons: storage $0.01/GB/day, bandwidth $2/TB beyond 20 TB included.
 - An **account** is optional but unlocks reboot, diagnostics, exec (run commands), destroy, and
   fleet management: `claim_account` → `verify_claim` (email OTP → `am_live_…` key).
